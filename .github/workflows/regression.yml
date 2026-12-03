@@ -40,8 +40,8 @@ jobs:
             echo "::notice::Course inputs are distributed privately. Run the smoke gate locally with authorized inputs."
             exit 0
           fi
-          if [ -f "contrib/\${GROUP}.jsonl" ]; then
-            python -m harness.validate_sessions "contrib/\${GROUP}.jsonl" --contrib
+          if [ -f "contrib/${GROUP}.jsonl" ]; then
+            python -m harness.validate_sessions "contrib/${GROUP}.jsonl" --contrib
           fi
           python -m harness.smoke --group "$GROUP" --memory "$MEMORY" --adapter A0 --backend mock
           python -m harness.trace_export --group "$GROUP" --split smoke
